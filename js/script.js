@@ -35,3 +35,66 @@ difficultySelect.addEventListener('change', updateSampleText);
 
 // Load a default sample on page load
 window.addEventListener('DOMContentLoaded', updateSampleText);
+
+// ==== Element Selectors ====
+
+// Modal
+const instructionsBtn = document.querySelector('.instructions-btn');
+const modal = document.getElementById('instructionsModal');
+const closeModal = document.querySelector('.close');
+
+// Typing Controls
+const startBtn = document.getElementById('start-btn');
+const stopBtn = document.getElementById('stop-btn');
+const typingInput = document.getElementById('typing-input');
+
+// ==== Instructions Modal Logic ====
+instructionsBtn.addEventListener('click', () => {
+  modal.style.display = 'block';
+});
+
+closeModal.addEventListener('click', () => {
+  modal.style.display = 'none';
+});
+
+window.addEventListener('click', (event) => {
+  if (event.target == modal) {
+    modal.style.display = 'none';
+  }
+});
+
+// ==== Typing Test Logic ====
+
+let timerStarted = false;
+let startTime = null;
+
+startBtn.addEventListener('click', () => {
+  typingInput.disabled = false;
+  typingInput.focus();
+  startBtn.disabled = true;
+  stopBtn.disabled = false;
+  typingInput.value = '';
+
+  timerStarted = true;
+  startTime = new Date();
+});
+
+stopBtn.addEventListener('click', () => {
+  if (!timerStarted) return;
+
+  typingInput.disabled = true;
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+
+  timerStarted = false;
+  const endTime = new Date();
+  const elapsedTime = (endTime - startTime) / 1000;
+
+  const typedText = typingInput.value.trim();
+  const wordCount = typedText.split(/\s+/).length;
+  const wpm = Math.round((wordCount / elapsedTime) * 60);
+
+  alert(`You typed ${wordCount} words in ${elapsedTime.toFixed(1)} seconds.\nWPM: ${wpm}`);
+});
+
+
