@@ -77,8 +77,25 @@ main {
   resize: vertical;
 }
 
+/* ==== Real-Time Accuracy Feedback ==== */
+
+.feedback-display {
+  margin-top: 0.5rem;
+  min-height: 2rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+}
+
+.feedback-display .correct {
+  color: blue;
+}
+
+.feedback-display .incorrect {
+  color: red;
+}
 
 /* ==== Control Buttons ==== */
+
 .controls {
   margin-bottom: 1.5rem;
 }

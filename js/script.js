@@ -97,4 +97,45 @@ stopBtn.addEventListener('click', () => {
   alert(`You typed ${wordCount} words in ${elapsedTime.toFixed(1)} seconds.\nWPM: ${wpm}`);
 });
 
+const retryBtn = document.getElementById('retry-btn');
+
+retryBtn.addEventListener('click', () => {
+  typingInput.value = '';
+  typingInput.disabled = true;
+
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  retryBtn.style.display = 'none';
+
+  updateSampleText(); // Get a new random sample (same difficulty)
+});
+
+stopBtn.addEventListener('click', () => {
+  if (!timerStarted) return;
+
+  typingInput.disabled = true;
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  retryBtn.style.display = 'inline-block'; // Show Retry button here
+
+  // Real-Time Feedback: compare each character as user types
+const feedbackDiv = document.getElementById('feedback');
+const sampleText = sampleTextDiv.textContent || '';
+typingInput.addEventListener('input', () => {
+  const userText = typingInput.value;
+  let feedbackHTML = '';
+  
+  for (let i = 0; i < userText.length; i++) {
+    const userChar = userText[i];
+    const sampleChar = sampleText[i] || '';
+    if (userChar === sampleChar) {
+      feedbackHTML += `<span class="correct">${userChar}</span>`;
+    } else {
+      feedbackHTML += `<span class="incorrect">${userChar}</span>`;
+    }
+  }
+  feedbackDiv.innerHTML = feedbackHTML;
+});
+
+
 

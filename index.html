@@ -60,23 +60,30 @@
     <div id="sample-text" class="sample-text">
       <!-- The selected text will appear here -->
     </div>
+
     <!-- Typing Input Section -->
-<div class="typing-section">
-  <label for="typing-input" class="form-label">Your Typing:</label>
-  <textarea
-  id="typing-input"
-  class="typing-input"
+    <div class="typing-section">
+      <label for="typing-input" class="form-label">Your Typing:</label>
+      <textarea
+        id="typing-input"
+        class="typing-input"
   placeholder="Start typing here..."
   rows="6"
   disabled
 ></textarea>
 </div>
 
-<!-- Control Buttons -->
+<!-- Real-Time Accuracy Feedback -->
+  <div id="feedback" class="feedback-display"></div>
+
+<!-- Control Buttons/Section -->
+
 <div class="controls">
-  <button id="start-btn" class="btn btn-primary">Start Test</button>
-  <button id="stop-btn" class="btn btn-danger" disabled>Stop Test</button>
+  <button id="start-btn" class="btn btn-primary">Start</button>
+  <button id="stop-btn" class="btn btn-danger" disabled>Stop</button>
+  <button id="retry-btn" class="btn btn-secondary" style="display: none;">Retry</button>
 </div>
+
 
 
   </main>
