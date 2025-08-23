@@ -20,60 +20,57 @@ const textSamples = {
 // DOM Elements
 const difficultySelect = document.getElementById('difficulty');
 const sampleTextDiv = document.getElementById('sample-text');
+const startBtn = document.getElementById('start-btn');
+const stopBtn = document.getElementById('stop-btn');
+const retryBtn = document.getElementById('retry-btn');
+const typingInput = document.getElementById('typing-input');
+const resultsBox = document.getElementById('results-box');
+const resultsText = document.getElementById('results-text');
+const bestScoresBox = document.getElementById('best-scores-box');
+const bestScoreText = document.getElementById('best-score-text');
+const feedbackDiv = document.getElementById('feedback');
 
-// Function to update the sample text
+// Populate difficulty select options
+window.addEventListener('DOMContentLoaded', () => {
+  const difficulties = Object.keys(textSamples);
+  difficultySelect.innerHTML = difficulties.map(d => `<option value="${d}">${d.charAt(0).toUpperCase() + d.slice(1)}</option>`).join('');
+  updateSampleText();
+});
+
+// Update sample text when difficulty changes
 function updateSampleText() {
   const selectedDifficulty = difficultySelect.value;
   const samples = textSamples[selectedDifficulty];
   const randomIndex = Math.floor(Math.random() * samples.length);
   const randomText = samples[randomIndex];
   sampleTextDiv.textContent = randomText;
+  typingInput.value = '';
+  feedbackDiv.innerHTML = '';
+  resultsBox.style.display = 'none';
+  bestScoresBox.style.display = 'none';
+  retryBtn.style.display = 'none';
+  startBtn.disabled = false;
+  stopBtn.disabled = true;
+  typingInput.disabled = true;
 }
 
-// Event listener for difficulty change
 difficultySelect.addEventListener('change', updateSampleText);
 
-// Load a default sample on page load
-window.addEventListener('DOMContentLoaded', updateSampleText);
-
-// ==== Element Selectors ====
-
-// Modal
-const instructionsBtn = document.querySelector('.instructions-btn');
-const modal = document.getElementById('instructionsModal');
-const closeModal = document.querySelector('.close');
-
-// Typing Controls
-const startBtn = document.getElementById('start-btn');
-const stopBtn = document.getElementById('stop-btn');
-const typingInput = document.getElementById('typing-input');
-
-// ==== Instructions Modal Logic ====
-instructionsBtn.addEventListener('click', () => {
-  modal.style.display = 'block';
-});
-
-closeModal.addEventListener('click', () => {
-  modal.style.display = 'none';
-});
-
-window.addEventListener('click', (event) => {
-  if (event.target == modal) {
-    modal.style.display = 'none';
-  }
-});
-
-// ==== Typing Test Logic ====
-
+// Typing Test Logic
 let timerStarted = false;
 let startTime = null;
+let bestWPM = 0;
 
 startBtn.addEventListener('click', () => {
   typingInput.disabled = false;
   typingInput.focus();
   startBtn.disabled = true;
   stopBtn.disabled = false;
+  retryBtn.style.display = 'none';
   typingInput.value = '';
+  feedbackDiv.innerHTML = '';
+  resultsBox.style.display = 'none';
+  bestScoresBox.style.display = 'none';
 
   timerStarted = true;
   startTime = new Date();
@@ -85,41 +82,7 @@ stopBtn.addEventListener('click', () => {
   typingInput.disabled = true;
   startBtn.disabled = false;
   stopBtn.disabled = true;
-
-  timerStarted = false;
-  const endTime = new Date();
-  const elapsedTime = (endTime - startTime) / 1000;
-
-  const typedText = typingInput.value.trim();
-  const wordCount = typedText.split(/\s+/).length;
-  const wpm = Math.round((wordCount / elapsedTime) * 60);
-
-  alert(`You typed ${wordCount} words in ${elapsedTime.toFixed(1)} seconds.\nWPM: ${wpm}`);
-});
-
-const retryBtn = document.getElementById('retry-btn');
-
-retryBtn.addEventListener('click', () => {
-  typingInput.value = '';
-  typingInput.disabled = true;
-
-  startBtn.disabled = false;
-  stopBtn.disabled = true;
-  retryBtn.style.display = 'none';
-
-  updateSampleText(); // Get a new random sample (same difficulty)
-});
-
-// Add at the top of the script (global scope)
-
-let bestWPM = 0;
-
-stopBtn.addEventListener('click', () => {
-  if (!timerStarted) return;
-
-  typingInput.disabled = true;
-  startBtn.disabled = false;
-  stopBtn.disabled = true;
+  retryBtn.style.display = 'inline-block';
 
   timerStarted = false;
   const endTime = new Date();
@@ -129,15 +92,9 @@ stopBtn.addEventListener('click', () => {
   const wordCount = typedText.length > 0 ? typedText.split(/\s+/).length : 0;
   const wpm = elapsedTime > 0 ? Math.round((wordCount / elapsedTime) * 60) : 0;
 
-  // Show current result
-  const resultsBox = document.getElementById('results-box');
-  const resultsText = document.getElementById('results-text');
   resultsText.textContent = `You typed ${wordCount} words in ${elapsedTime.toFixed(1)} seconds. WPM: ${wpm}`;
   resultsBox.style.display = 'block';
 
-  // Handle best score
-  const bestScoresBox = document.getElementById('best-scores-box');
-  const bestScoreText = document.getElementById('best-score-text');
   if (wpm > bestWPM) {
     bestWPM = wpm;
     bestScoreText.textContent = `🎉 New Record! ${bestWPM} WPM`;
@@ -147,15 +104,15 @@ stopBtn.addEventListener('click', () => {
   bestScoresBox.style.display = 'block';
 });
 
+retryBtn.addEventListener('click', () => {
+  updateSampleText();
+});
 
-
-  // Real-Time Feedback: compare each character as user types
-const feedbackDiv = document.getElementById('feedback');
-const sampleText = sampleTextDiv.textContent || '';
+// Real-Time Feedback: compare each character as user types
 typingInput.addEventListener('input', () => {
   const userText = typingInput.value;
+  const sampleText = sampleTextDiv.textContent || '';
   let feedbackHTML = '';
-  
   for (let i = 0; i < userText.length; i++) {
     const userChar = userText[i];
     const sampleChar = sampleText[i] || '';

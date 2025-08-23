@@ -5,29 +5,20 @@ body {
   margin: 0;
   padding: 0;
   color: #333;
-}
-
-/* ==== Font Setup ==== */
-body {
-  font-family: 'Nunito', sans-serif;
-  background-color: #f9f9f9;
-  margin: 0;
-  padding: 0;
-  color: #333;
   font-size: 16px;
 }
 
-/* ==== Screen Reader Only ==== */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+/* ==== Accessibility ==== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 /* ==== Header ==== */
@@ -84,8 +75,6 @@ main {
 }
 
 /* ==== Typing Input Area ==== */
-
-/* ==== Typing Input Area ==== */
 .typing-section {
   margin-bottom: 1.5rem;
 }
@@ -101,7 +90,6 @@ main {
 }
 
 /* ==== Real-Time Accuracy Feedback ==== */
-
 .feedback-display {
   margin-top: 0.5rem;
   min-height: 2rem;
@@ -118,7 +106,6 @@ main {
 }
 
 /* ==== Control Buttons ==== */
-
 .controls {
   margin-bottom: 1.5rem;
 }
@@ -158,24 +145,6 @@ main {
   color: #0077cc;
 }
 
-
-/* ==== Responsive Adjustments (Tablet/Mobile) ==== */
-@media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .controls {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .controls .btn {
-    margin-bottom: 0.5rem;
-  }
-}
-
 /* ==== Keyboard Focus Styles ==== */
 button:focus,
 select:focus,
@@ -184,21 +153,22 @@ textarea:focus {
   outline-offset: 2px;
 }
 
-button:focus,
-select:focus,
-textarea:focus {
-  outline: 3px solid #ff8400;
-  outline-offset: 2px;
-}
-
-
-/* ==== Responsive for Small Screens ==== */
-
+/* ==== Responsive Adjustments (Tablet/Mobile) ==== */
 @media (max-width: 768px) {
   header {
     flex-direction: column;
     align-items: flex-start;
     padding: 1rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .controls .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
   }
 
   .difficulty-select,
@@ -213,11 +183,6 @@ textarea:focus {
 
   .typing-input {
     font-size: 0.95rem;
-  }
-
-  .controls .btn {
-    width: 100%;
-    margin-bottom: 0.5rem;
   }
 
   .feedback-display {

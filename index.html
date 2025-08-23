@@ -20,40 +20,35 @@
   <header class="container-fluid py-3 bg-light border-bottom">
     <div class="container d-flex justify-content-between align-items-center">
       <h1 class="app-title m-0">Typer-Face</h1>
-     <button class="btn btn-outline-dark instructions-btn" aria-label="Show typing instructions">
-  <i class="fas fa-info-circle"></i> How to Use
-</button>
-
-<button id="start-btn" class="btn btn-success" aria-label="Start typing test">Start</button>
-<button id="stop-btn" class="btn btn-danger" aria-label="Stop typing test" disabled>Stop</button>
-<button id="retry-btn" class="btn btn-secondary" aria-label="Retry typing test" style="display:none;">Retry</button>
-    </div>
-      <!-- Modal Markup -->
-      <div id="instructionsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <div class="modal-content">
-          <span class="close" aria-label="Close instructions modal">&times;</span>
-          <h2 id="modalTitle">How to Use Typer-Face</h2>
-          <p>Start the test by clicking "Start", type the text shown above, then click "Stop" to see your results.</p>
-        </div>
-      </div>
-
-      <div class="modal-body">
-        <ol>
-          <li>Select the difficulty level (Easy, Medium, Hard).</li>
-          <li>The sample text will appear; start typing it below.</li>
-          <li>Click "Start" to begin the timer and test.</li>
-          <li>Click "Stop" to end the test and view your results.</li>
-          <li>You can retry using the same difficulty level by clicking "Retry".</li>
-        </ol>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-    </div>
-    </div>
+      <button class="btn btn-outline-dark instructions-btn" data-bs-toggle="modal" data-bs-target="#instructionsModal"
+        aria-label="Show typing instructions">
+        <i class="fas fa-info-circle"></i> How to Use
+      </button>
     </div>
   </header>
+  <!-- Bootstrap Modal -->
+  <div class="modal fade" id="instructionsModal" tabindex="-1" aria-labelledby="instructionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="instructionsModalLabel">How to Use Typer‑Face</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Select the difficulty level (Easy, Medium, Hard).</li>
+            <li>The sample text will appear; start typing it below.</li>
+            <li>Click "Start" to begin the timer and test.</li>
+            <li>Click "Stop" to end the test and view your results.</li>
+            <li>You can retry using the same difficulty level by clicking "Retry".</li>
+          </ol>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <main class="container my-4">
     <!-- Difficulty Selector -->
     <div class="difficulty-select mb-3">
@@ -65,42 +60,30 @@
       </select>
     </div>
     <!-- Sample Text Display -->
-    <div id="sample-text" class="sample-text">
-      <!-- The selected text will appear here -->
-    </div>
-
+    <div id="sample-text" class="sample-text"></div>
     <!-- Typing Input Section -->
     <div class="typing-section">
-    <label for="typing-input" class="sr-only">Type your text here</label>
-<textarea id="typing-input" class="typing-input" rows="6" disabled placeholder="Start typing here..."></textarea>
+      <label for="typing-input" class="visually-hidden">Type your text here</label>
+      <textarea id="typing-input" class="typing-input" rows="6" disabled placeholder="Start typing here..."></textarea>
     </div>
-
     <!-- Results Box -->
     <div class="results" id="results-box" style="display: none;">
       <h3>Typing Results</h3>
       <p id="results-text"></p>
     </div>
-
     <!-- Best Scores -->
     <div class="best-scores" id="best-scores-box" style="display: none;">
       <h4>🏆 Best WPM Record</h4>
       <p id="best-score-text">No scores yet.</p>
     </div>
-
-
     <!-- Real-Time Accuracy Feedback -->
     <div id="feedback" class="feedback-display"></div>
-
     <!-- Control Buttons/Section -->
-
     <div class="controls">
       <button id="start-btn" class="btn btn-primary">Start</button>
       <button id="stop-btn" class="btn btn-danger" disabled>Stop</button>
       <button id="retry-btn" class="btn btn-secondary" style="display: none;">Retry</button>
     </div>
-
-
-
   </main>
   <!-- Bootstrap JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
