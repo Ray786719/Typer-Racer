@@ -1,0 +1,113 @@
+/* ==== Font Setup ==== */
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* ==== Header ==== */
+header {
+  background-color: #ff8400;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  font-family: 'Alegreya', serif;
+  margin: 0;
+  font-size: 2rem;
+}
+
+header button {
+  background-color: white;
+  color: #ff8400;
+  border: none;
+  font-weight: bold;
+}
+
+/* ==== Main Layout ==== */
+main {
+  padding: 2rem;
+}
+
+/* ==== Difficulty Dropdown ==== */
+.difficulty-select {
+  margin-bottom: 1rem;
+}
+
+/* ==== Sample Text Display ==== */
+.sample-text {
+  background-color: #fff;
+  border-left: 4px solid #ff8400;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* ==== Typing Input Area ==== */
+.typing-input {
+  width: 100%;
+  height: 150px;
+  padding: 1rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  margin-bottom: 1rem;
+}
+
+/* ==== Control Buttons ==== */
+.controls {
+  margin-bottom: 1.5rem;
+}
+
+.controls .btn {
+  margin-right: 0.5rem;
+}
+
+/* ==== Results Box ==== */
+.results {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.results h3 {
+  font-family: 'Alegreya', serif;
+  color: #ff8400;
+}
+
+/* ==== Best Scores Section ==== */
+.best-scores {
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 1rem;
+}
+
+.best-scores h4 {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+/* ==== Responsive Adjustments (Tablet/Mobile) ==== */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .controls .btn {
+    margin-bottom: 0.5rem;
+  }
+}
