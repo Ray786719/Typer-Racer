@@ -17,11 +17,49 @@
 </head>
 
 <!-- Header -->
-<header class="container-fluid py-3 bg-light border-bottom">
-  <div class="container d-flex justify-content-between align-items-center">
-    <h1 class="app-title m-0">Typer-Face</h1>
-    <button class="btn btn-outline-dark instructions-btn">
-      <i class="fas fa-info-circle"></i> How to Use
-    </button>
-  </div>
-</header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typer-Face</title>
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Nunito&display=swap" rel="stylesheet" />
+</head>
+<body>
+  
+  <!-- ✅ All your existing HTML goes here -->
+  <header class="container-fluid py-3 bg-light border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="app-title m-0">Typer-Face</h1>
+      <button class="btn btn-outline-dark instructions-btn">
+        <i class="fas fa-info-circle"></i> How to Use
+      </button>
+    </div>
+  </header>
+
+  <main class="container my-4">
+    <!-- Difficulty Selector -->
+    <div class="difficulty-select mb-3">
+      <label for="difficulty">Choose Difficulty:</label>
+      <select id="difficulty" class="form-select w-auto d-inline-block ms-2">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+
+    <!-- Sample Text Display -->
+    <div id="sample-text" class="sample-text">
+      <!-- The selected text will appear here -->
+    </div>
+  </main>
+
+  <!-- Link to JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
