@@ -110,13 +110,44 @@ retryBtn.addEventListener('click', () => {
   updateSampleText(); // Get a new random sample (same difficulty)
 });
 
+// Add at the top of the script (global scope)
+
+let bestWPM = 0;
+
 stopBtn.addEventListener('click', () => {
   if (!timerStarted) return;
 
   typingInput.disabled = true;
   startBtn.disabled = false;
   stopBtn.disabled = true;
-  retryBtn.style.display = 'inline-block'; // Show Retry button here
+
+  timerStarted = false;
+  const endTime = new Date();
+  const elapsedTime = (endTime - startTime) / 1000;
+
+  const typedText = typingInput.value.trim();
+  const wordCount = typedText.length > 0 ? typedText.split(/\s+/).length : 0;
+  const wpm = elapsedTime > 0 ? Math.round((wordCount / elapsedTime) * 60) : 0;
+
+  // Show current result
+  const resultsBox = document.getElementById('results-box');
+  const resultsText = document.getElementById('results-text');
+  resultsText.textContent = `You typed ${wordCount} words in ${elapsedTime.toFixed(1)} seconds. WPM: ${wpm}`;
+  resultsBox.style.display = 'block';
+
+  // Handle best score
+  const bestScoresBox = document.getElementById('best-scores-box');
+  const bestScoreText = document.getElementById('best-score-text');
+  if (wpm > bestWPM) {
+    bestWPM = wpm;
+    bestScoreText.textContent = `🎉 New Record! ${bestWPM} WPM`;
+  } else {
+    bestScoreText.textContent = `Your best WPM is still: ${bestWPM}`;
+  }
+  bestScoresBox.style.display = 'block';
+});
+
+
 
   // Real-Time Feedback: compare each character as user types
 const feedbackDiv = document.getElementById('feedback');
@@ -136,6 +167,7 @@ typingInput.addEventListener('input', () => {
   }
   feedbackDiv.innerHTML = feedbackHTML;
 });
+
 
 
 

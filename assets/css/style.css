@@ -130,6 +130,12 @@ main {
   margin-bottom: 0.5rem;
 }
 
+#best-score-text {
+  font-size: 1rem;
+  color: #0077cc;
+}
+
+
 /* ==== Responsive Adjustments (Tablet/Mobile) ==== */
 @media (max-width: 768px) {
   header {
